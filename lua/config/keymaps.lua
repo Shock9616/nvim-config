@@ -90,6 +90,11 @@ vim.keymap.set("n", "dk", vim.diagnostic.open_float, { desc = "Show current diag
 vim.keymap.set("n", "<M-j>", "<cmd>cnext<cr>", { desc = "Quickfix Next" })
 vim.keymap.set("n", "<M-k>", "<cmd>cprev<cr>", { desc = "Quickfix Previous" })
 
+-- Replace default clear multicursor keymap
+vim.keymap.set("n", "<leader>q", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear multicursors" })
+
 -- Append todo comment to line
 vim.keymap.set("n", "gtc", function()
 	local line = vim.api.nvim_get_current_line()
